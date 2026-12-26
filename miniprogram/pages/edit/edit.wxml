@@ -1,0 +1,29 @@
+<view class="wrap">
+  <text class="label first">菜名</text>
+  <input class="input {{err ? 'bad' : ''}}" placeholder="比如：番茄炒蛋" maxlength="30" cursor-spacing="40" value="{{name}}" data-f="name" bindinput="type" />
+  <text wx:if="{{err}}" class="err">{{err}}</text>
+  <text class="label">分类</text>
+  <view class="seg">
+    <view wx:for="{{types}}" wx:key="key" class="seg-i {{kind === item.key ? item.key : ''}}" data-k="{{item.key}}" aria-role="button" bindtap="pickKind">{{item.name}}</view>
+  </view>
+  <text class="label">食材（用空格或顿号隔开）</text>
+  <input class="input" placeholder="番茄 鸡蛋 葱" maxlength="200" cursor-spacing="40" value="{{items}}" data-f="items" bindinput="type" />
+  <text class="label">大约几分钟（选填）</text>
+  <input class="input" type="number" placeholder="20" maxlength="3" cursor-spacing="40" value="{{minutes}}" data-f="minutes" bindinput="type" />
+
+  <text class="label">做法步骤</text>
+  <view wx:for="{{steps}}" wx:key="k" class="stepbox">
+    <view class="row">
+      <text class="grow sub">第 {{index + 1}} 步</text>
+      <view wx:if="{{index > 0}}" class="link pad" hover-class="press" data-i="{{index}}" aria-role="button" bindtap="up">上移</view>
+      <view class="link pad" hover-class="press" data-i="{{index}}" aria-role="button" bindtap="cut">删掉</view>
+    </view>
+    <textarea class="area short" auto-height maxlength="200" cursor-spacing="40" placeholder="这一步做什么" value="{{item.t}}" data-i="{{index}}" bindinput="typeStep"></textarea>
+  </view>
+  <view class="addstep" hover-class="press" aria-role="button" bindtap="addStep">+ 加一步</view>
+
+  <text class="label">备注（选填）</text>
+  <textarea class="area" placeholder="口味、谁爱吃" maxlength="500" cursor-spacing="40" value="{{note}}" data-f="note" bindinput="type"></textarea>
+  <view class="btn save" hover-class="press" aria-role="button" bindtap="save">保存</view>
+  <view wx:if="{{id}}" class="row center"><view class="link" hover-class="press" aria-role="button" bindtap="remove">删除这道菜</view></view>
+</view>

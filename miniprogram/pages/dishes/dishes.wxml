@@ -1,0 +1,30 @@
+<import src="../../templates/art.wxml" />
+<view class="wrap">
+  <view wx:if="{{seeds}}" class="seeds">
+    <text>有 {{seeds}} 道是示例菜，可以直接改或删。</text>
+    <view class="link" hover-class="press" aria-role="button" bindtap="clearSeeds">清空示例菜</view>
+  </view>
+  <block wx:if="{{total}}">
+    <input class="input" placeholder="搜菜名或食材" value="{{q}}" bindinput="search" />
+    <scroll-view scroll-x class="filters">
+      <view wx:for="{{filters}}" wx:key="key" class="chip {{type === item.key ? 'on' : ''}}" data-k="{{item.key}}" aria-role="button" bindtap="filter">{{item.name}} {{item.n}}</view>
+    </scroll-view>
+    <view class="grid">
+      <view wx:for="{{list}}" wx:key="id" class="card cell" hover-class="press" data-id="{{item.id}}" aria-role="button" bindtap="open">
+        <view class="pic {{item.type}}-bg"><view class="round"><template is="art" data="{{...item.art}}" /></view></view>
+        <text class="name">{{item.name}}</text>
+        <text class="sub meta">{{item.meta}}</text>
+        <text class="sub meta">{{item.ago}}</text>
+      </view>
+    </view>
+    <view wx:if="{{!list.length}}" class="empty sub">没有符合的菜</view>
+  </block>
+  <view wx:else class="empty">
+    <text class="h2">还没有菜</text>
+    <view class="sub">可以一道道加，也可以从常见家常菜里点选。</view>
+  </view>
+</view>
+<view class="dock">
+  <view class="btn line grow" hover-class="press" aria-role="button" bindtap="quick">批量添加</view>
+  <view class="btn grow" hover-class="press" aria-role="button" bindtap="add">+ 新菜谱</view>
+</view>

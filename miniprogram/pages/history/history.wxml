@@ -1,0 +1,53 @@
+<view class="wrap">
+  <view class="sumcard">
+    <text class="sub2">这个月做了</text>
+    <view class="row base"><text class="huge">{{sum.dishes}}</text><text>道菜</text></view>
+    <view class="row three">
+      <view class="grow"><text class="mid">{{sum.days}}</text><text>天开火</text></view>
+      <view class="grow"><text class="mid">{{sum.kinds}}</text><text>种花样</text></view>
+      <view class="grow"><text class="mid">{{sum.streak}}</text><text>天连续</text></view>
+    </view>
+  </view>
+
+  <view class="card cal">
+    <view class="row">
+      <view class="turn" hover-class="press" data-d="-1" aria-label="上个月" aria-role="button" bindtap="month">‹</view>
+      <text class="grow mtitle">{{title}}</text>
+      <view class="turn" hover-class="press" data-d="1" aria-label="下个月" aria-role="button" bindtap="month">›</view>
+    </view>
+    <view class="week"><text wx:for="{{week}}" wx:key="*this" class="wd">{{item}}</text></view>
+    <view class="days">
+      <view wx:for="{{cells}}" wx:key="k" class="day {{item.today ? 'now' : ''}} {{picked === item.date && item.date ? 'sel' : ''}}" data-date="{{item.date}}" bindtap="pickDay">
+        <text>{{item.n}}</text>
+        <view class="dots"><view wx:for="{{item.dots}}" wx:for-item="d" wx:key="i" class="d {{d.t}}"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{top.length}}">
+    <text class="h2 sec">最常做</text>
+    <view class="card pad">
+      <view wx:for="{{top}}" wx:key="name" class="rank">
+        <view class="row"><text class="grow">{{item.name}}</text><text class="sub">{{item.times}} 次</text></view>
+        <view class="track"><view class="fill {{item.type}}" style="width:{{item.pct}}%"></view></view>
+      </view>
+    </view>
+  </block>
+
+  <view class="row sec"><text class="h2 grow">{{picked ? pickedLabel : '最近记录'}}</text><view wx:if="{{picked}}" class="link" hover-class="press" aria-role="button" bindtap="allDays">看全部</view></view>
+  <view wx:if="{{!days.length}}" class="sub">{{picked ? '这天没有记录。' : '在“今天”点“就吃这些”，就会记在这里。'}}</view>
+  <view wx:for="{{days}}" wx:key="date" wx:for-item="day" class="card pad group">
+    <text class="sub">{{day.label}}</text>
+    <view wx:for="{{day.list}}" wx:key="id" class="row rec">
+      <view class="dot {{item.type}}"></view>
+      <text class="grow">{{item.name}}{{item.auto ? '（未确认）' : ''}}</text>
+      <view class="link" hover-class="press" data-id="{{item.id}}" data-name="{{item.name}}" aria-role="button" bindtap="remove">删除</view>
+    </view>
+  </view>
+  <view wx:if="{{more}}" class="btn line" hover-class="press" aria-role="button" bindtap="showMore">看更早的</view>
+
+  <view class="backup">
+    <text class="sub">{{synced ? '两台手机共用同一份菜单和记录，打开和改动时自动同步。' : '菜单和记录存在这台手机的微信里。换手机或删除小程序前，请先备份。'}}</text>
+    <view class="link" hover-class="press" aria-role="button" bindtap="goBackup">备份和恢复</view>
+  </view>
+</view>

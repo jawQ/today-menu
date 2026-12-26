@@ -1,0 +1,5 @@
+<template name="art">
+  <view class="art art-{{base}}">
+    <image wx:for="{{pieces}}" wx:key="k" class="piece" src="/images/i/{{item.s}}.png" style="left:{{item.x}}%;top:{{item.y}}%;width:{{item.w}}%;height:{{item.w}}%;transform:rotate({{item.r}}deg)" />
+  </view>
+</template>

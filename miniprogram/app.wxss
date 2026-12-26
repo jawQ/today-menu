@@ -1,0 +1,45 @@
+page { --bg: #fff7f1; --card: #ffffff; --ink: #2a1f1a; --mute: #7d6f66; --edge: #e6d8cd; --soft: #fbece0; --link: #d63a17; --line: #f1e4d9; --tip: #fff0c9; --faint: #c3b4a9; --brand: #ff5533; --meat: #e8492c; --veg: #2b8a56; --soup: #f0a81c; --staple: #9a6238; --meat-bg: #ffe1d8; --veg-bg: #ddf1df; --soup-bg: #ffefc2; --staple-bg: #f3e2d0; --plate: #ffffff; --rim: #e9edf0; --shadow: rgba(120, 60, 20, .10); }
+@media (prefers-color-scheme: dark) {
+  page { --bg: #171210; --card: #241d1a; --ink: #f7efe9; --mute: #b5a79d; --edge: #4a3e37; --soft: #322824; --link: #ff8d70; --line: #332a25; --tip: #46381a; --faint: #6f625a; --brand: #e8482a; --meat: #d8462b; --veg: #2f8a58; --soup: #d9991a; --staple: #9a6a45; --meat-bg: #3d231d; --veg-bg: #1f3326; --soup-bg: #3b301a; --staple-bg: #372a20; --plate: #f4f1ee; --rim: #cfd5d9; --shadow: rgba(0, 0, 0, .35); }
+}
+page { background: var(--bg); color: var(--ink); font-size: 30rpx; line-height: 1.55; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+view, text, input, textarea, button, image { box-sizing: border-box; }
+.wrap { padding: 32rpx 32rpx calc(64rpx + env(safe-area-inset-bottom)); }
+.h1 { display: block; font-size: 56rpx; font-weight: 700; line-height: 1.2; }
+.h2 { display: block; font-size: 34rpx; font-weight: 700; margin-bottom: 16rpx; }
+.sub { font-size: 26rpx; color: var(--mute); }
+.row { display: flex; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.card { background: var(--card); border-radius: 36rpx; box-shadow: 0 8rpx 32rpx var(--shadow); }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 96rpx; padding: 0 32rpx; border-radius: 48rpx; background: var(--brand); color: #ffffff; font-size: 32rpx; font-weight: 700; line-height: 1.4; text-align: center; transition: transform .15s, opacity .15s; }
+button.btn { width: auto; margin: 0; border: 0; }
+button.btn::after { border: 0; }
+.btn.line { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2rpx var(--edge); }
+.press { transform: scale(.96); opacity: .85; }
+.link { display: inline-flex; align-items: center; min-height: 88rpx; color: var(--link); font-size: 28rpx; }
+.label { display: block; font-size: 26rpx; color: var(--mute); margin: 32rpx 0 12rpx; }
+.input { width: 100%; height: 96rpx; padding: 0 28rpx; border: 2rpx solid var(--edge); border-radius: 24rpx; background: var(--card); font-size: 32rpx; }
+.area { width: 100%; height: 200rpx; padding: 24rpx 28rpx; border: 2rpx solid var(--edge); border-radius: 24rpx; background: var(--card); font-size: 30rpx; line-height: 1.55; }
+.input.bad { border-color: var(--link); }
+.err { display: block; margin-top: 12rpx; font-size: 26rpx; color: var(--link); }
+.seg { display: flex; gap: 12rpx; }
+.seg-i { flex: 1; min-width: 0; min-height: 88rpx; display: flex; align-items: center; justify-content: center; border-radius: 24rpx; background: var(--soft); }
+.meat { background: var(--meat); color: #ffffff; }
+.veg { background: var(--veg); color: #ffffff; }
+.soup { background: var(--soup); color: #2a1f1a; }
+.staple { background: var(--staple); color: #ffffff; }
+.tag { display: inline-block; padding: 2rpx 18rpx; margin-right: 12rpx; border-radius: 20rpx; font-size: 22rpx; }
+.dot { width: 18rpx; height: 18rpx; border-radius: 50%; margin-right: 18rpx; flex: none; }
+.empty { padding: 80rpx 0 48rpx; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
+
+/* 盘子插画：宽高由外层决定 */
+.art { position: relative; width: 100%; height: 100%; border-radius: 50%; background: var(--plate); box-shadow: 0 10rpx 30rpx var(--shadow), inset 0 0 0 14rpx var(--rim); overflow: hidden; }
+.art-bowl { background: #ffd98a; box-shadow: 0 10rpx 30rpx var(--shadow), inset 0 0 0 20rpx var(--plate); }
+.art-noodle { background: #fbe7b0; box-shadow: 0 10rpx 30rpx var(--shadow), inset 0 0 0 16rpx var(--plate); }
+.piece { position: absolute; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(48rpx) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16rpx); } }
+.rise { animation: rise .45s cubic-bezier(.2, .9, .3, 1.2) both; }

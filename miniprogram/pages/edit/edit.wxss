@@ -1,0 +1,7 @@
+.first { margin-top: 0; }
+.stepbox { margin-bottom: 16rpx; }
+.pad { padding: 0 16rpx; }
+.area.short { height: auto; min-height: 120rpx; }
+.addstep { height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 24rpx; border: 3rpx dashed var(--edge); color: var(--mute); }
+.save { margin-top: 40rpx; }
+.center { justify-content: center; margin-top: 16rpx; }

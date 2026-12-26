@@ -1,0 +1,7 @@
+.add { margin-top: 20rpx; }
+.chips { display: flex; flex-wrap: wrap; gap: 16rpx; margin: 8rpx 0 32rpx; }
+.chip { min-height: 88rpx; padding: 0 28rpx; display: flex; align-items: center; border-radius: 44rpx; background: var(--soft); }
+.chip.meat { background: var(--meat); }
+.chip.veg { background: var(--veg); }
+.chip.soup { background: var(--soup); }
+.chip.staple { background: var(--staple); }

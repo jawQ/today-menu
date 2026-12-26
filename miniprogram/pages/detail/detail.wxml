@@ -1,0 +1,73 @@
+<import src="../../templates/art.wxml" />
+<view wx:if="{{missing}}" class="wrap empty">
+  <text class="h2">这道菜看不到了</text>
+  <view class="sub">可能已经删除，或者分享内容不完整。</view>
+  <view class="btn back" hover-class="press" aria-role="button" bindtap="home">回首页</view>
+</view>
+
+<block wx:else>
+  <view class="hero {{type}}-tint">
+    <view class="plate rise"><template is="art" data="{{...art}}" /></view>
+  </view>
+  <view class="wrap body">
+    <view class="card title">
+      <text class="h1">{{name}}</text>
+      <view class="sub"><text class="tag {{type}}">{{typeName}}</text>{{meta}}</view>
+      <view wx:if="{{note}}" class="memo">{{note}}</view>
+    </view>
+
+    <block wx:if="{{ingredients.length}}">
+      <text class="h2 sec">食材</text>
+      <view class="chips">
+        <view wx:for="{{ingredients}}" wx:key="name" class="ing"><image wx:if="{{item.s}}" class="ico" src="/images/i/{{item.s}}.png" />{{item.name}}</view>
+      </view>
+    </block>
+
+    <text class="h2 sec">做法</text>
+    <view wx:for="{{steps}}" wx:key="n" class="card stepcard">
+      <view class="scene">
+        <image class="act" src="/images/a/{{item.action}}.png" />
+        <view class="extras"><image wx:for="{{item.extra}}" wx:for-item="x" wx:key="*this" class="extra" src="/images/i/{{x}}.png" /></view>
+      </view>
+      <view class="grow"><text class="no">第 {{item.n}} 步</text><text class="txt">{{item.text}}</text></view>
+    </view>
+    <view wx:if="{{!steps.length}}" class="sub">还没写做法。<text wx:if="{{!shared}}">点下面的“编辑”补上。</text></view>
+
+    <view wx:if="{{!shared}}" class="row more">
+      <view class="btn line grow" hover-class="press" aria-role="button" bindtap="edit">编辑</view>
+      <view class="btn line grow" hover-class="press" aria-role="button" bindtap="ate">记为今天吃过</view>
+    </view>
+    <view wx:else class="btn line more" hover-class="press" aria-role="button" bindtap="home">我也用今日菜谱</view>
+  </view>
+
+  <view class="bar">
+    <button class="btn line grow" open-type="share" hover-class="press">转给朋友</button>
+    <view class="btn line grow" hover-class="press" aria-role="button" bindtap="poster">生成长图</view>
+    <view wx:if="{{steps.length}}" class="btn grow" hover-class="press" aria-role="button" bindtap="cook">跟着做</view>
+  </view>
+
+  <view wx:if="{{cooking}}" class="cook">
+    <view class="row top">
+      <text class="grow h2">{{name}}</text>
+      <view class="close" hover-class="press" aria-role="button" bindtap="stopCook">结束</view>
+    </view>
+    <swiper class="pages" current="{{at}}" bindchange="turn">
+      <swiper-item wx:for="{{steps}}" wx:key="n">
+        <view class="slide">
+          <view class="stagebig">
+            <image class="actbig" src="/images/a/{{item.action}}.png" />
+            <view class="extras"><image wx:for="{{item.extra}}" wx:for-item="x" wx:key="*this" class="extrabig" src="/images/i/{{x}}.png" /></view>
+          </view>
+          <text class="no">第 {{item.n}} 步，共 {{steps.length}} 步</text>
+          <text class="bigtxt">{{item.text}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="row nav">
+      <view class="btn line grow {{at === 0 ? 'off' : ''}}" hover-class="press" aria-role="button" bindtap="prev">上一步</view>
+      <view class="btn grow" hover-class="press" aria-role="button" bindtap="next">{{at === steps.length - 1 ? '做好了' : '下一步'}}</view>
+    </view>
+  </view>
+</block>
+
+<canvas type="2d" id="poster" class="poster" style="width:375px;height:600px"></canvas>

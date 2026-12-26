@@ -1,0 +1,30 @@
+{
+  "light": {
+    "navBg": "#fff7f1",
+    "navText": "black",
+    "pull": "dark",
+    "tab": "#9a8f88",
+    "tabOn": "#ff5533",
+    "border": "black",
+    "todayIcon": "images/today.png",
+    "todayIconOn": "images/today-on.png",
+    "dishesIcon": "images/dishes.png",
+    "dishesIconOn": "images/dishes-on.png",
+    "historyIcon": "images/history.png",
+    "historyIconOn": "images/history-on.png"
+  },
+  "dark": {
+    "navBg": "#171210",
+    "navText": "white",
+    "pull": "light",
+    "tab": "#8d837d",
+    "tabOn": "#ff7a5c",
+    "border": "white",
+    "todayIcon": "images/today-dark.png",
+    "todayIconOn": "images/today-on-dark.png",
+    "dishesIcon": "images/dishes-dark.png",
+    "dishesIconOn": "images/dishes-on-dark.png",
+    "historyIcon": "images/history-dark.png",
+    "historyIconOn": "images/history-on-dark.png"
+  }
+}

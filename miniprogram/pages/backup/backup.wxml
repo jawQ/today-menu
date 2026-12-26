@@ -1,0 +1,10 @@
+<view class="wrap">
+  <text class="h2">备份</text>
+  <view class="sub">复制下面这段文字，发到微信“文件传输助手”存好。复制按钮不能用时，长按文字全选复制。</view>
+  <textarea class="area gap" maxlength="-1" value="{{out}}"></textarea>
+  <view class="btn gap" hover-class="press" aria-role="button" bindtap="copy">复制备份</view>
+  <view class="h2 second">恢复</view>
+  <view class="sub">把备份文字粘贴到这里。恢复会替换现在的全部数据。</view>
+  <textarea class="area gap" maxlength="-1" placeholder="在这里粘贴" value="{{text}}" bindinput="type"></textarea>
+  <view class="btn line gap" hover-class="press" aria-role="button" bindtap="restore">恢复</view>
+</view>

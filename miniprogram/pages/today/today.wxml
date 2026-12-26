@@ -1,0 +1,88 @@
+<import src="../../templates/art.wxml" />
+<view wx:if="{{unsure}}" class="unsure">
+  <text>{{unsure.when}}推荐的{{unsure.names}}，没点确认，先按吃过记了。</text>
+  <view class="row">
+    <view class="link" hover-class="press" aria-role="button" bindtap="keepUnsure">对，吃过</view>
+    <view class="link gapl" hover-class="press" aria-role="button" bindtap="dropUnsure">其实没做</view>
+  </view>
+</view>
+
+<view wx:if="{{phase === 'idle' || phase === 'rolling'}}" class="stage">
+  <text class="h1 hello">{{phase === 'rolling' ? '正在配菜…' : total ? '今晚吃点什么？' : '先放几道爱吃的菜'}}</text>
+  <view class="big {{phase}}" hover-class="press" aria-role="button" aria-label="随机生成今日菜谱" bindtap="{{total ? 'roll' : 'goQuick'}}">
+    <view class="ring"></view>
+    <view class="disc">
+      <template is="art" data="{{...spinArt}}" />
+    </view>
+  </view>
+  <view class="go" hover-class="press" aria-role="button" bindtap="{{total ? 'roll' : 'goQuick'}}">{{total ? '点一下，开饭' : '去添加'}}</view>
+  <text wx:if="{{total}}" class="hint">从 {{total}} 道菜里挑，最近 {{gap}} 天吃过的先不出现</text>
+</view>
+
+<view class="wrap">
+  <view wx:for="{{notes}}" wx:key="*this" class="note">{{item}}</view>
+
+  <block wx:if="{{phase === 'result'}}">
+    <view class="row head">
+      <text class="h1 grow">{{done ? '今晚就吃这些' : '今晚这样吃'}}</text>
+      <view wx:if="{{done}}" class="link" hover-class="press" aria-role="button" bindtap="undo">改主意了</view>
+    </view>
+    <text class="sub">{{done ? '已记下。点菜卡看做法，开始做饭。' : '点菜卡看做法；不想吃的可以换掉。'}}</text>
+
+    <view wx:for="{{cards}}" wx:key="id" class="card dishcard rise" style="animation-delay:{{index * 90}}ms">
+      <view class="row" hover-class="press" data-id="{{item.id}}" aria-role="button" bindtap="open">
+        <view class="pic {{item.type}}-bg"><template is="art" data="{{...item.art}}" /></view>
+        <view class="grow">
+          <text class="tag {{item.type}}">{{item.typeName}}</text>
+          <text class="name">{{item.name}}</text>
+          <text class="sub line1">{{item.meta}}</text>
+          <text class="sub line1">{{item.why || item.ago}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+      <view wx:if="{{!done}}" class="row ops">
+        <view class="op" hover-class="press" data-i="{{index}}" aria-role="button" bindtap="swapOne">换一道</view>
+        <view wx:if="{{cards.length > 1}}" class="op drop" hover-class="press" data-i="{{index}}" aria-role="button" bindtap="dropOne">去掉</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!done && cards.length < max}}" class="more" hover-class="press" aria-role="button" bindtap="addOne">+ 再加一道</view>
+    <view wx:if="{{!done}}" class="row acts">
+      <view class="btn line grow" hover-class="press" aria-role="button" bindtap="roll">换一批</view>
+      <view class="btn grow" hover-class="press" aria-role="button" bindtap="confirm">就吃这些</view>
+    </view>
+
+    <view class="block">
+      <text class="h2">要买的菜</text>
+      <view wx:if="{{shop.length}}" class="chips">
+        <view wx:for="{{shop}}" wx:key="name" class="buy {{item.got ? 'got' : ''}}" hover-class="press" data-name="{{item.name}}" aria-role="button" bindtap="toggleBuy">
+          <image wx:if="{{item.s}}" class="ico" src="/images/i/{{item.s}}.png" />{{item.name}}
+        </view>
+      </view>
+      <text wx:else class="sub">这几道菜还没填食材。</text>
+    </view>
+  </block>
+
+  <view wx:if="{{total}}" class="card block settings">
+    <view class="row fold" hover-class="press" aria-role="button" bindtap="fold">
+      <text class="grow">推荐设置</text>
+      <text class="sub">{{open ? '收起' : summary}}</text>
+    </view>
+    <block wx:if="{{open}}">
+      <view wx:for="{{needs}}" wx:key="key" class="row set">
+        <view class="dot {{item.key}}"></view>
+        <text class="grow">{{item.name}}</text>
+        <view class="step" hover-class="press" data-k="{{item.key}}" data-d="-1" aria-label="{{item.name}}少一道" aria-role="button" bindtap="setNeed">−</view>
+        <text class="num">{{item.n}}</text>
+        <view class="step" hover-class="press" data-k="{{item.key}}" data-d="1" aria-label="{{item.name}}多一道" aria-role="button" bindtap="setNeed">+</view>
+      </view>
+      <view class="row set">
+        <text class="grow">几天内不重复</text>
+        <view class="step" hover-class="press" data-d="-1" aria-label="少隔一天" aria-role="button" bindtap="setGap">−</view>
+        <text class="num">{{gap}}</text>
+        <view class="step" hover-class="press" data-d="1" aria-label="多隔一天" aria-role="button" bindtap="setGap">+</view>
+      </view>
+      <text class="sub">{{hint}}</text>
+    </block>
+  </view>
+</view>

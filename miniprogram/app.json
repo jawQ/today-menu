@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/dishes/dishes",
+    "pages/history/history",
+    "pages/detail/detail",
+    "pages/edit/edit",
+    "pages/quick/quick",
+    "pages/backup/backup"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "@navBg",
+    "navigationBarTextStyle": "@navText",
+    "navigationBarTitleText": "今日菜谱",
+    "backgroundColor": "@navBg",
+    "backgroundTextStyle": "@pull"
+  },
+  "tabBar": {
+    "color": "@tab",
+    "selectedColor": "@tabOn",
+    "backgroundColor": "@navBg",
+    "borderStyle": "@border",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今天",
+        "iconPath": "@todayIcon",
+        "selectedIconPath": "@todayIconOn"
+      },
+      {
+        "pagePath": "pages/dishes/dishes",
+        "text": "菜谱",
+        "iconPath": "@dishesIcon",
+        "selectedIconPath": "@dishesIconOn"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "足迹",
+        "iconPath": "@historyIcon",
+        "selectedIconPath": "@historyIconOn"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

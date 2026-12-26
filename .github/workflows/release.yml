@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 要重新上传的已有标签，例如 v1.0.0
+        required: true
+        type: string
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: refs/tags/${{ inputs.release_tag || github.ref_name }}
+
+      - name: 确认标签在 master 上
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/master || { echo "标签必须指向 master 上的提交" >&2; exit 1; }
+          echo "RELEASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm run check
+      - run: npm test
+      - run: npm ci --ignore-scripts
+      - run: cp project.config.example.json project.config.json
+
+      - name: 上传开发版本
+        env:
+          WECHAT_MINIAPP_PRIVATE_KEY: ${{ secrets.WECHAT_MINIAPP_PRIVATE_KEY }}
+          WECHAT_MINIAPP_APPID: ${{ secrets.WECHAT_MINIAPP_APPID || vars.WECHAT_MINIAPP_APPID }}
+          WECHAT_MINIAPP_ROBOT: ${{ secrets.WECHAT_MINIAPP_ROBOT || vars.WECHAT_MINIAPP_ROBOT }}
+        run: npm run upload

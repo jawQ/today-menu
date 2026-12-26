@@ -1,0 +1,17 @@
+{
+  "name": "today-menu",
+  "private": true,
+  "description": "今日菜谱微信小程序",
+  "scripts": {
+    "check": "node scripts/check.js",
+    "test": "node --test tests/*.test.js",
+    "release": "node scripts/tag.js",
+    "upload": "node scripts/upload.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "2.1.31"
+  }
+}

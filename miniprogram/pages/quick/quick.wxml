@@ -1,0 +1,13 @@
+<view class="wrap">
+  <view class="seg">
+    <view wx:for="{{types}}" wx:key="key" class="seg-i {{kind === item.key ? item.key : ''}}" data-k="{{item.key}}" aria-role="button" bindtap="pickKind">{{item.name}}</view>
+  </view>
+  <text class="label">自己写，一行一道</text>
+  <textarea class="area" placeholder="{{hint}}" maxlength="2000" value="{{text}}" bindinput="type"></textarea>
+  <view class="btn add" hover-class="press" aria-role="button" bindtap="addText">加入{{kindName}}</view>
+  <text class="label">或者点选常见的{{kindName}}，再点一次取消</text>
+  <view class="chips">
+    <view wx:for="{{list}}" wx:key="name" class="chip {{item.on ? kind : ''}}" data-name="{{item.name}}" aria-role="button" bindtap="toggle">{{item.name}}</view>
+  </view>
+  <text class="sub">现在一共有 {{total}} 道菜。</text>
+</view>
